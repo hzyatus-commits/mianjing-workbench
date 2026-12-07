@@ -1,0 +1,7 @@
+node_modules
+.git
+data/entries.json
+data/*.tmp
+*.md
+.DS_Store
+Thumbs.db
