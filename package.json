@@ -1,0 +1,13 @@
+{
+  "name": "mianjing-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "留学面经工作台（香港/澳门/新加坡）— 零依赖 Node.js 共享服务器",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}

@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# 面经数据（含团队录入数据，禁止提交到仓库）
+data/entries.json
+data/*.tmp
+
+# 日志
+*.log
+npm-debug.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留学面经工作台 · 香港 / 澳门 / 新加坡</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#4f46e5; --brand-2:#6366f1; --brand-soft:#eef2ff;
+    --ok:#059669; --ok-soft:#ecfdf5; --warn:#d97706; --warn-soft:#fffbeb;
+    --danger:#dc2626; --radius:14px; --shadow:0 1px 3px rgba(17,24,39,.06),0 8px 24px rgba(17,24,39,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
+
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:var(--shadow)}
+  .brand h1{font-size:20px;margin:0;letter-spacing:.5px}
+  .brand p{margin:0;font-size:12.5px;color:var(--muted)}
+  .status{font-size:12.5px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;display:inline-block}
+  .dot.on{background:var(--ok)}
+  .dot.off{background:var(--danger)}
+
+  .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .tab{flex:1;border:none;background:transparent;padding:10px 14px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--brand);color:#fff}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+  .panel h2{margin:0 0 4px;font-size:16px}
+  .panel .hint{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+
+  .grid{display:grid;gap:12px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+  label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  label.f .req{color:var(--danger)}
+  input[type=text],input[type=date],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  textarea{resize:vertical;min-height:72px}
+  textarea.tall{min-height:120px}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:#d1d5db;background:#f9fafb}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-2)}
+  .btn.danger{color:var(--danger)}
+  .btn.sm{padding:6px 11px;font-size:13px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .spacer{flex:1}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+  .stat b{font-size:24px;display:block;line-height:1.1}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  .result-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .result-head .count{font-weight:700}
+
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+  .card+.card{margin-top:12px}
+  .card.top{display:flex;gap:10px;align-items:flex-start}
+  .card input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--brand);flex:none}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .badge{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .badge.gray{background:#f3f4f6;color:#4b5563}
+  .badge.ok{background:var(--ok-soft);color:var(--ok)}
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin-top:10px;font-size:13.5px}
+  .kv .k{color:var(--muted);font-weight:600;text-align:right}
+  .kv .v{white-space:pre-wrap;word-break:break-word}
+  .kv ol,.kv ul{margin:0;padding-left:18px}
+  .muted{color:var(--muted)}
+
+  .empty{text-align:center;padding:40px 20px;color:var(--muted)}
+  .empty .big{font-size:38px;display:block;margin-bottom:8px}
+
+  .email-grid{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;align-items:start;font-size:14px}
+  .email-grid label{font-weight:600;color:var(--muted);padding-top:9px;font-size:13px;text-align:right}
+  @media(max-width:640px){.email-grid{grid-template-columns:1fr}.email-grid label{text-align:left;padding-top:0}}
+
+  details.ref{margin-top:10px}
+  details.ref summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin-top:8px;font-size:12.5px}
+  .ref-grid code{background:var(--brand-soft);color:var(--brand);padding:1px 6px;border-radius:5px;font-family:ui-monospace,Consolas,monospace}
+
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.2s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div>
+        <h1>留学面经工作台</h1>
+        <p>香港 · 澳门 · 新加坡 — 输入专业名称，自动调取面经并生成邮件草稿</p>
+      </div>
+    </div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">正在连接服务器…</span></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="lookup">🔍 面经查询</button>
+    <button class="tab" data-tab="entry">📝 录入 / 管理面经</button>
+    <button class="tab" data-tab="settings">⚙️ 邮件模板 &amp; 数据</button>
+  </nav>
+
+  <!-- ============ 查询 ============ -->
+  <section id="tab-lookup">
+    <div class="panel">
+      <h2>查询面经</h2>
+      <p class="hint">选择地区 / 院校后，输入专业名称即自动检索（支持模糊匹配）。</p>
+      <div class="grid cols-3">
+        <div>
+          <label class="f">地区</label>
+          <select id="fRegion">
+            <option value="">全部地区</option>
+            <option>香港</option>
+            <option>澳门</option>
+            <option>新加坡</option>
+          </select>
+        </div>
+        <div>
+          <label class="f">院校</label>
+          <select id="fSchool"><option value="">全部院校</option></select>
+        </div>
+        <div>
+          <label class="f">专业名称</label>
+          <input type="text" id="fProgram" placeholder="例如：金融学硕士" autocomplete="off">
+          <datalist id="programDatalist"></datalist>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="btnSearch">查询面经</button>
+        <button class="btn" id="btnClearFilter">清空筛选</button>
+        <span class="muted" style="font-size:12.5px">输入专业名称后会自动查询，也可回车确认</span>
+      </div>
+    </div>
+
+    <div class="panel" id="resultsPanel">
+      <div class="result-head">
+        <span class="count" id="resultCount">共 0 条面经</span>
+        <span class="muted" style="font-size:12.5px">勾选要纳入邮件的条目</span>
+        <span class="spacer"></span>
+        <button class="btn primary sm" id="btnGenEmail">✉️ 生成邮件草稿</button>
+      </div>
+      <div id="results"></div>
+    </div>
+
+    <div class="panel" id="emailPanel" style="display:none">
+      <h2>邮件草稿</h2>
+      <p class="hint">已根据当前勾选的面经生成草稿，可直接编辑后复制到邮件客户端发送给同学。</p>
+      <div class="email-grid">
+        <label>收件人</label><input type="text" id="mailTo" placeholder="student@example.com">
+        <label>主题</label><input type="text" id="mailSubject">
+        <label>正文</label><textarea id="mailBody" class="tall" style="min-height:260px"></textarea>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary sm" id="copyAll">复制全部（收件人/主题/正文）</button>
+        <button class="btn sm" id="copySubject">复制主题</button>
+        <button class="btn sm" id="copyBody">复制正文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 录入 ============ -->
+  <section id="tab-entry" style="display:none">
+    <div class="panel">
+      <h2 id="formTitle">录入新面经</h2>
+      <p class="hint">带 <span style="color:var(--danger)">*</span> 为必填。保存后所有成员的页面会实时更新。</p>
+      <form id="entryForm">
+        <input type="hidden" id="eId">
+        <div class="grid cols-3">
+          <div><label class="f">地区 <span class="req">*</span></label>
+            <select id="eRegion"><option value="">请选择</option><option>香港</option><option>澳门</option><option>新加坡</option></select></div>
+          <div><label class="f">院校 <span class="req">*</span></label>
+            <input type="text" id="eSchool" list="schoolDatalist" placeholder="香港大学">
+            <datalist id="schoolDatalist"></datalist></div>
+          <div><label class="f">专业名称 <span class="req">*</span></label>
+            <input type="text" id="eProgram" list="programDatalist2" placeholder="金融学硕士">
+            <datalist id="programDatalist2"></datalist></div>
+        </div>
+        <div class="grid cols-3" style="margin-top:12px">
+          <div><label class="f">学历层次</label>
+            <select id="eDegree"><option value="">不限</option><option>本科</option><option>硕士</option><option>博士</option><option>其他</option></select></div>
+          <div><label class="f">学院 / 系</label><input type="text" id="eFaculty" placeholder="商学院"></div>
+          <div><label class="f">面试形式</label>
+            <select id="eFormat"><option value="">请选择</option><option>线上视频面试</option><option>电话面试</option><option>现场面试</option><option>群面</option><option>笔试 + 面试</option><option>其他</option></select></div>
+        </div>
+        <div class="grid cols-3" style="margin-top:12px">
+          <div><label class="f">面试轮次</label>
+            <select id="eRound"><option value="">请选择</option><option>一面</option><option>二面</option><option>三面</option><option>终面</option><option>其他</option></select></div>
+          <div><label class="f">面试语言</label>
+            <select id="eLang"><option value="">请选择</option><option>中文</option><option>英文</option><option>粤语</option><option>中英混合</option><option>其他</option></select></div>
+          <div><label class="f">面试时长</label><input type="text" id="eDuration" placeholder="20分钟"></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div><label class="f">面试官信息</label><input type="text" id="eInterviewer" placeholder="Program Director / 两名教授"></div>
+          <div><label class="f">面试结果</label>
+            <select id="eResult"><option value="">未知</option><option>录取</option><option>等待</option><option>拒录</option></select></div>
+        </div>
+        <div style="margin-top:12px"><label class="f">面试问题（每行一个问题）</label>
+          <textarea id="eQuestions" class="tall" placeholder="为什么选择我们的项目？&#10;谈谈你的职业规划。"></textarea></div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div><label class="f">申请人背景</label><textarea id="eBg" placeholder="本科院校 / GPA / 语言成绩 / 实习经历等"></textarea></div>
+          <div><label class="f">心得与建议</label><textarea id="eTips" placeholder="给后续申请者的建议、易踩坑点等"></textarea></div>
+        </div>
+        <div class="grid cols-3" style="margin-top:12px">
+          <div><label class="f">面经日期</label><input type="date" id="eDate"></div>
+          <div><label class="f">来源</label><input type="text" id="eSource" placeholder="学员分享 / 网络 / 内部"></div>
+          <div><label class="f">标签（逗号分隔）</label><input type="text" id="eTags" placeholder="金融,线上面试,港大"></div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <button type="submit" class="btn primary">💾 保存面经</button>
+          <button type="button" class="btn" id="btnResetForm">重置表单</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>已有面经</h2>
+      <p class="hint">点击「编辑」回填表单，点击「删除」移除（示例数据可直接删除）。</p>
+      <div class="row" style="margin-bottom:12px">
+        <input type="text" id="listFilter" placeholder="按院校 / 专业 / 地区筛选…" style="max-width:320px">
+        <button class="btn sm" id="btnDeleteSample">🗑️ 清除全部示例数据</button>
+      </div>
+      <div id="entryList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 设置 ============ -->
+  <section id="tab-settings" style="display:none">
+    <div class="panel">
+      <h2>邮件模板</h2>
+      <p class="hint">生成邮件草稿时按以下模板拼接，占位符会自动替换为实际内容。</p>
+      <div class="grid cols-2">
+        <div><label class="f">团队署名（用于 {team}）</label><input type="text" id="tTeam" value="留学文书团队"></div>
+        <div><label class="f">默认收件人</label><input type="text" id="tTo" placeholder="留空则不预填"></div>
+      </div>
+      <div style="margin-top:12px"><label class="f">主题模板</label>
+        <input type="text" id="tSubject" value="【面经整理】{school} {program} 面经整理（共{count}条 · {date}）"></div>
+      <div style="margin-top:12px"><label class="f">正文模板</label>
+        <textarea id="tBody" class="tall" style="min-height:200px">同学您好：
+
+以下为 {school} {program} 的最新面经整理（共 {count} 条），供参考：
+
+{content}
+
+如有疑问，欢迎随时联系。祝面试顺利！
+
+——{team}</textarea></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="btnSaveTpl">保存模板</button>
+        <button class="btn" id="btnResetTpl">恢复默认模板</button>
+      </div>
+      <details class="ref">
+        <summary>可用占位符</summary>
+        <div class="ref-grid">
+          <span><code>{region}</code> 地区</span>
+          <span><code>{school}</code> 院校</span>
+          <span><code>{program}</code> 专业</span>
+          <span><code>{date}</code> 今日日期</span>
+          <span><code>{count}</code> 纳入条数</span>
+          <span><code>{content}</code> 结构化面经内容</span>
+          <span><code>{team}</code> 团队署名</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h2>数据管理</h2>
+      <p class="hint">所有数据统一保存在服务器（data/entries.json），成员录入后全员页面自动实时同步。导出/导入可用于批量迁移或备份。</p>
+      <div class="row">
+        <button class="btn" id="btnExport">⬇️ 导出 JSON</button>
+        <button class="btn" id="btnImport">⬆️ 导入 JSON</button>
+        <input type="file" id="fileImport" accept="application/json,.json" style="display:none">
+        <button class="btn danger" id="btnClearAll">清空全部数据</button>
+      </div>
+      <div id="stats" class="stats" style="margin-top:16px"></div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TEMPLATE_KEY = "mianjing-workbench-template-v1";
+
+  var data = [];
+  var revision = -1;
+  var connected = false;
+
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  // ---------- 服务器通信 ----------
+  function api(path, opts){
+    opts = opts || {};
+    if(opts.body){ opts.headers = Object.assign({'Content-Type':'application/json'}, opts.headers); }
+    return fetch(path, opts).then(function(r){
+      return r.json().catch(function(){ return { ok:false, error:'响应解析失败（HTTP '+r.status+'）' }; });
+    });
+  }
+  function syncFromServer(){
+    return api('/api/entries').then(function(res){
+      if(res.ok && res.revision !== revision){
+        revision = res.revision;
+        data = res.entries || [];
+        refreshAll();
+      }
+      connected = true;
+      updateStatus();
+    }).catch(function(){
+      connected = false;
+      updateStatus();
+    });
+  }
+  function updateStatus(){
+    var t = $("statusText"), d = $("statusDot");
+    if(connected){ t.textContent = "服务器已连接 · 共 "+data.length+" 条面经 · 实时同步"; d.className="dot on"; }
+    else { t.textContent = "无法连接服务器，正在自动重试…"; d.className="dot off"; }
+  }
+
+  // ---------- 模板（存本机浏览器，供个人/团队各自维护） ----------
+  var defaultTpl = {
+    team:"留学文书团队", to:"",
+    subject:"【面经整理】{school} {program} 面经整理（共{count}条 · {date}）",
+    body:"同学您好：\n\n以下为 {school} {program} 的最新面经整理（共 {count} 条），供参考：\n\n{content}\n\n如有疑问，欢迎随时联系。祝面试顺利！\n\n——{team}"
+  };
+  function loadTpl(){ try{ var raw=localStorage.getItem(TEMPLATE_KEY); if(raw) return Object.assign({}, defaultTpl, JSON.parse(raw)); }catch(e){} return Object.assign({}, defaultTpl); }
+  function saveTpl(t){ localStorage.setItem(TEMPLATE_KEY, JSON.stringify(t)); }
+
+  // ---------- 工具 ----------
+  function $(id){ return document.getElementById(id); }
+  function unique(key){ var s=new Set(); data.forEach(function(e){ if(e[key]) s.add(e[key]); }); return Array.from(s).sort(); }
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(t._timer); t._timer=setTimeout(function(){ t.classList.remove("show"); },1800);
+  }
+  function norm(s){ return String(s||"").trim().toLowerCase(); }
+
+  // ---------- 渲染：统计 ----------
+  function renderStats(){
+    var total=data.length;
+    function cnt(pred){ return data.filter(pred).length; }
+    $("stats").innerHTML =
+      '<div class="stat"><b>'+total+'</b><span>面经总数</span></div>'+
+      '<div class="stat"><b>'+cnt(function(e){return e.region==="香港";})+'</b><span>香港</span></div>'+
+      '<div class="stat"><b>'+cnt(function(e){return e.region==="澳门";})+'</b><span>澳门</span></div>'+
+      '<div class="stat"><b>'+cnt(function(e){return e.region==="新加坡";})+'</b><span>新加坡</span></div>'+
+      '<div class="stat"><b>'+unique("school").length+'</b><span>覆盖院校</span></div>'+
+      '<div class="stat"><b>'+unique("program").length+'</b><span>覆盖专业</span></div>';
+  }
+
+  // ---------- 渲染：筛选控件 ----------
+  function populateSchoolFilter(){
+    var sel=$("fSchool"), cur=sel.value;
+    var region=$("fRegion").value;
+    var schools = data.filter(function(e){ return !region || e.region===region; }).map(function(e){return e.school;});
+    schools = Array.from(new Set(schools)).sort();
+    var html='<option value="">全部院校</option>';
+    schools.forEach(function(s){ html+='<option value="'+esc(s)+'">'+esc(s)+'</option>'; });
+    sel.innerHTML=html;
+    if([].slice.call(sel.options).some(function(o){return o.value===cur;})) sel.value=cur;
+  }
+  function populateDatalists(){
+    var progs=unique("program"), schools=unique("school");
+    $("programDatalist").innerHTML = progs.map(function(p){return '<option value="'+esc(p)+'">';}).join("");
+    $("programDatalist2").innerHTML = progs.map(function(p){return '<option value="'+esc(p)+'">';}).join("");
+    $("schoolDatalist").innerHTML = schools.map(function(s){return '<option value="'+esc(s)+'">';}).join("");
+  }
+
+  // ---------- 查询 ----------
+  function currentResults(){
+    var region=$("fRegion").value, school=$("fSchool").value, program=norm($("fProgram").value);
+    return data.filter(function(e){
+      if(region && e.region!==region) return false;
+      if(school && e.school!==school) return false;
+      if(program){
+        var hay = norm([e.program,e.school,e.faculty,e.tags].join(" "));
+        if(hay.indexOf(program)<0) return false;
+      }
+      return true;
+    }).sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); });
+  }
+
+  function renderResults(){
+    var res=currentResults();
+    $("resultCount").textContent = "共 "+res.length+" 条面经";
+    var box=$("results");
+    if(!res.length){
+      box.innerHTML='<div class="empty"><span class="big">🔍</span>没有匹配的面经。可先在「录入 / 管理面经」页新增，或调整筛选条件。</div>';
+      $("btnGenEmail").disabled=true;
+      return;
+    }
+    $("btnGenEmail").disabled=false;
+    box.innerHTML = res.map(function(e){
+      var qs = String(e.questions||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
+      var tags = String(e.tags||"").split(/[,，]/).map(function(x){return x.trim();}).filter(Boolean);
+      var badges='';
+      if(e.region) badges+='<span class="badge">'+esc(e.region)+'</span>';
+      if(e.format) badges+='<span class="badge gray">'+esc(e.format)+'</span>';
+      if(e.round) badges+='<span class="badge gray">'+esc(e.round)+'</span>';
+      if(e.lang) badges+='<span class="badge gray">'+esc(e.lang)+'</span>';
+      if(e.duration) badges+='<span class="badge gray">'+esc(e.duration)+'</span>';
+      if(e.result==="录取") badges+='<span class="badge ok">录取</span>';
+      else if(e.result==="等待") badges+='<span class="badge warn">等待</span>';
+      else if(e.result==="拒录") badges+='<span class="badge gray">拒录</span>';
+
+      var rows='';
+      if(e.interviewer) rows+='<div class="k">面试官</div><div class="v">'+esc(e.interviewer)+'</div>';
+      if(qs.length) rows+='<div class="k">面试问题</div><div class="v"><ol>'+qs.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol></div>';
+      if(e.bg) rows+='<div class="k">申请人背景</div><div class="v">'+esc(e.bg)+'</div>';
+      if(e.tips) rows+='<div class="k">心得建议</div><div class="v">'+esc(e.tips)+'</div>';
+
+      var meta=[];
+      if(e.degree) meta.push(esc(e.degree));
+      if(e.faculty) meta.push(esc(e.faculty));
+      if(e.date) meta.push(esc(e.date));
+      if(e.source) meta.push("来源："+esc(e.source));
+      if(tags.length) meta.push("标签："+tags.map(esc).join(" · "));
+      if(meta.length) rows+='<div class="k">其他</div><div class="v muted">'+meta.join("　·　")+'</div>';
+
+      return '<div class="card"><div class="card top">'+
+        '<input type="checkbox" class="inc" data-id="'+esc(e.id)+'" checked>'+
+        '<div style="flex:1"><h3>'+esc(e.school)+' · '+esc(e.program)+'</h3>'+
+        '<div class="badges">'+badges+'</div>'+
+        '<div class="kv">'+rows+'</div></div></div></div>';
+    }).join("");
+  }
+
+  var searchTimer=null;
+  function doSearch(){ clearTimeout(searchTimer); searchTimer=setTimeout(renderResults,180); }
+
+  // ---------- 邮件 ----------
+  function buildContent(entries){
+    return entries.map(function(e,i){
+      var L=[];
+      L.push("【"+ (i+1) +"】"+ (e.school||"") +" · "+ (e.program||"") +"（"+ (e.region||"") +"）");
+      var hdr=[]; if(e.format) hdr.push(e.format); if(e.round) hdr.push(e.round);
+      if(hdr.length) L.push("面试："+hdr.join(" · "));
+      if(e.lang||e.duration) L.push("语言："+ (e.lang||"") + (e.duration?(" · 时长 "+e.duration):"") );
+      if(e.interviewer) L.push("面试官："+e.interviewer);
+      var qs=String(e.questions||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);
+      if(qs.length){ L.push("面试问题："); qs.forEach(function(q,j){ L.push("  "+(j+1)+". "+q); }); }
+      if(e.bg) L.push("申请人背景："+e.bg);
+      if(e.tips) L.push("心得建议："+e.tips);
+      if(e.result) L.push("结果："+e.result);
+      if(e.date) L.push("日期："+e.date);
+      if(e.source) L.push("来源："+e.source);
+      if(e.tags) L.push("标签："+e.tags);
+      L.push("");
+      return L.join("\n");
+    }).join("\n").trim();
+  }
+  function merge(tpl, vars){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m,k){ return (k in vars) ? vars[k] : m; });
+  }
+  function selectedEntries(){
+    var res=currentResults();
+    var ids={}; document.querySelectorAll(".inc:checked").forEach(function(cb){ ids[cb.getAttribute("data-id")]=1; });
+    return res.filter(function(e){ return ids[e.id]; });
+  }
+  function generateEmail(){
+    var entries=selectedEntries();
+    if(!entries.length){ toast("请先勾选至少一条面经"); return; }
+    var t=loadTpl();
+    var region=$("fRegion").value || "多地区";
+    var school=$("fSchool").value || "多所院校";
+    var program=$("fProgram").value.trim() || "相关专业";
+    var vars={ region:region, school:school, program:program, date:todayStr(), count:entries.length, content:buildContent(entries), team:t.team };
+    $("mailTo").value = t.to || $("mailTo").value || "";
+    $("mailSubject").value = merge(t.subject, vars);
+    $("mailBody").value = merge(t.body, vars);
+    $("emailPanel").style.display="";
+    $("emailPanel").scrollIntoView({behavior:"smooth", block:"start"});
+    toast("邮件草稿已生成");
+  }
+  function copyText(t, msg){
+    function done(){ toast(msg); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+    } else { fallbackCopy(t); done(); }
+  }
+  function fallbackCopy(t){
+    var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){} ta.remove();
+  }
+
+  // ---------- 录入表单（走服务器） ----------
+  function resetForm(){
+    $("entryForm").reset();
+    $("eId").value="";
+    $("eDate").value=todayStr();
+    $("formTitle").textContent="录入新面经";
+  }
+  function collectForm(){
+    return {
+      region:$("eRegion").value.trim(), school:$("eSchool").value.trim(), program:$("eProgram").value.trim(),
+      degree:$("eDegree").value, faculty:$("eFaculty").value.trim(), format:$("eFormat").value,
+      round:$("eRound").value, lang:$("eLang").value, duration:$("eDuration").value.trim(),
+      interviewer:$("eInterviewer").value.trim(), questions:$("eQuestions").value.trim(),
+      bg:$("eBg").value.trim(), tips:$("eTips").value.trim(), result:$("eResult").value,
+      date:$("eDate").value, source:$("eSource").value.trim(), tags:$("eTags").value.trim()
+    };
+  }
+  function onFormSubmit(ev){
+    ev.preventDefault();
+    var e=collectForm();
+    if(!e.region){ toast("请选择地区"); return; }
+    if(!e.school){ toast("请填写院校"); return; }
+    if(!e.program){ toast("请填写专业名称"); return; }
+    var id=$("eId").value;
+    var p = id
+      ? api('/api/entries/'+encodeURIComponent(id), {method:'PUT', body:JSON.stringify(e)})
+      : api('/api/entries', {method:'POST', body:JSON.stringify(e)});
+    p.then(function(res){
+      if(res.ok){ resetForm(); syncFromServer(); toast("已保存，全员实时同步"); }
+      else toast(res.error || "保存失败");
+    }).catch(function(){ toast("保存失败：无法连接服务器"); });
+  }
+  function editEntry(id){
+    var e=data.find(function(x){return x.id===id;}); if(!e) return;
+    $("eId").value=e.id; $("eRegion").value=e.region; $("eSchool").value=e.school;
+    $("eProgram").value=e.program; $("eDegree").value=e.degree||""; $("eFaculty").value=e.faculty||"";
+    $("eFormat").value=e.format||""; $("eRound").value=e.round||""; $("eLang").value=e.lang||"";
+    $("eDuration").value=e.duration||""; $("eInterviewer").value=e.interviewer||"";
+    $("eQuestions").value=e.questions||""; $("eBg").value=e.bg||""; $("eTips").value=e.tips||"";
+    $("eResult").value=e.result||""; $("eDate").value=e.date||""; $("eSource").value=e.source||"";
+    $("eTags").value=e.tags||"";
+    $("formTitle").textContent="编辑面经 · "+e.school+" "+e.program;
+    document.querySelector('.tab[data-tab="entry"]').click();
+    $("entryForm").scrollIntoView({behavior:"smooth"});
+  }
+  function deleteEntry(id){
+    if(!confirm("确定删除这条面经吗？")) return;
+    api('/api/entries/'+encodeURIComponent(id), {method:'DELETE'}).then(function(res){
+      if(res.ok){ syncFromServer(); toast("已删除"); }
+      else toast(res.error || "删除失败");
+    }).catch(function(){ toast("删除失败：无法连接服务器"); });
+  }
+  function renderEntryList(){
+    var f=norm($("listFilter").value);
+    var list=data.filter(function(e){
+      if(!f) return true;
+      return norm([e.school,e.program,e.region,e.tags].join(" ")).indexOf(f)>=0;
+    }).sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
+    var box=$("entryList");
+    if(!list.length){ box.innerHTML='<div class="empty"><span class="big">📭</span>暂无面经数据，请在上方录入。</div>'; return; }
+    box.innerHTML = list.map(function(e){
+      var isSample = /^sample-/.test(e.id);
+      return '<div class="card"><div class="row">'+
+        '<div style="flex:1"><h3 style="margin:0;font-size:15px">'+esc(e.school)+' · '+esc(e.program)+'</h3>'+
+        '<div class="muted" style="font-size:12.5px">'+esc(e.region)+(e.round?" · "+esc(e.round):"")+(e.format?" · "+esc(e.format):"")+
+        (e.date?" · "+esc(e.date):"")+(isSample?' · <span class="badge warn">示例</span>':"")+'</div></div>'+
+        '<button class="btn sm" onclick="window.__edit(\''+e.id+'\')">编辑</button>'+
+        '<button class="btn sm danger" onclick="window.__del(\''+e.id+'\')">删除</button>'+
+        '</div></div>';
+    }).join("");
+  }
+
+  // ---------- 数据管理 ----------
+  function refreshAll(){
+    populateSchoolFilter(); populateDatalists(); renderStats(); renderEntryList(); renderResults();
+  }
+  function exportData(){
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="mianjing-data-"+todayStr()+".json"; a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+    toast("已导出 JSON");
+  }
+  function importData(file){
+    var r=new FileReader();
+    r.onload=function(){
+      var arr;
+      try{ arr=JSON.parse(r.result); }catch(e){ toast("导入失败：文件格式不正确"); return; }
+      var list = Array.isArray(arr) ? arr : (Array.isArray(arr.entries) ? arr.entries : null);
+      if(!list){ toast("导入失败：需要 JSON 数组"); return; }
+      api('/api/entries/import', {method:'POST', body:JSON.stringify(list)}).then(function(res){
+        if(res.ok){ syncFromServer(); toast("导入完成，新增 "+res.added+" 条"); }
+        else toast(res.error || "导入失败");
+      }).catch(function(){ toast("导入失败：无法连接服务器"); });
+    };
+    r.readAsText(file);
+  }
+  function clearAll(){
+    if(!confirm("确定清空全部面经数据吗？此操作不可恢复，建议先导出备份。")) return;
+    api('/api/entries', {method:'DELETE'}).then(function(res){
+      if(res.ok){ syncFromServer(); toast("已清空全部数据"); }
+      else toast(res.error || "失败");
+    }).catch(function(){ toast("失败：无法连接服务器"); });
+  }
+  function deleteSample(){
+    if(!confirm("删除全部示例数据（保留手动录入的内容）？")) return;
+    var ids=data.filter(function(e){ return /^sample-/.test(e.id); }).map(function(e){return e.id;});
+    if(!ids.length){ toast("没有示例数据"); return; }
+    var pending=ids.length;
+    ids.forEach(function(id){
+      api('/api/entries/'+encodeURIComponent(id), {method:'DELETE'}).then(function(){
+        if(--pending===0){ syncFromServer(); toast("示例数据已清除"); }
+      });
+    });
+  }
+
+  // ---------- 模板绑定 ----------
+  function fillTplForm(){
+    var t=loadTpl();
+    $("tTeam").value=t.team; $("tTo").value=t.to; $("tSubject").value=t.subject; $("tBody").value=t.body;
+  }
+  function saveTplForm(){
+    saveTpl({ team:$("tTeam").value.trim()||defaultTpl.team, to:$("tTo").value.trim(),
+      subject:$("tSubject").value, body:$("tBody").value });
+    toast("模板已保存");
+  }
+
+  // ---------- 事件绑定 ----------
+  function bind(){
+    document.querySelectorAll(".tab").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});
+        b.classList.add("active");
+        var t=b.getAttribute("data-tab");
+        ["lookup","entry","settings"].forEach(function(k){ $("tab-"+k).style.display = (k===t)?"":"none"; });
+      });
+    });
+
+    $("fRegion").addEventListener("change", function(){ populateSchoolFilter(); doSearch(); });
+    $("fSchool").addEventListener("change", doSearch);
+    $("fProgram").addEventListener("input", doSearch);
+    $("fProgram").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); renderResults(); } });
+    $("btnSearch").addEventListener("click", renderResults);
+    $("btnClearFilter").addEventListener("click", function(){
+      $("fRegion").value=""; $("fSchool").value=""; $("fProgram").value="";
+      populateSchoolFilter(); renderResults();
+    });
+
+    $("btnGenEmail").addEventListener("click", generateEmail);
+    $("copyAll").addEventListener("click", function(){
+      var t="收件人: " + ($("mailTo").value||"（未填写）") + "\n主题: " + $("mailSubject").value + "\n\n" + $("mailBody").value;
+      copyText(t, "已复制全部草稿");
+    });
+    $("copySubject").addEventListener("click", function(){ copyText($("mailSubject").value, "已复制主题"); });
+    $("copyBody").addEventListener("click", function(){ copyText($("mailBody").value, "已复制正文"); });
+
+    $("entryForm").addEventListener("submit", onFormSubmit);
+    $("btnResetForm").addEventListener("click", resetForm);
+    $("listFilter").addEventListener("input", renderEntryList);
+    $("btnDeleteSample").addEventListener("click", deleteSample);
+
+    $("btnSaveTpl").addEventListener("click", saveTplForm);
+    $("btnResetTpl").addEventListener("click", function(){
+      saveTpl(defaultTpl); fillTplForm(); toast("已恢复默认模板");
+    });
+
+    $("btnExport").addEventListener("click", exportData);
+    $("btnImport").addEventListener("click", function(){ $("fileImport").click(); });
+    $("fileImport").addEventListener("change", function(e){
+      if(e.target.files && e.target.files[0]) importData(e.target.files[0]);
+      e.target.value="";
+    });
+    $("btnClearAll").addEventListener("click", clearAll);
+
+    window.__edit = editEntry;
+    window.__del = deleteEntry;
+  }
+
+  // ---------- 实时：SSE + 轮询兜底 ----------
+  function connectRealtime(){
+    if(window.EventSource){
+      var es = new EventSource('/api/events');
+      es.onmessage = function(){ syncFromServer(); };
+      es.onerror = function(){ /* EventSource 会自动重连 */ };
+    }
+    setInterval(syncFromServer, 20000); // 兜底轮询
+  }
+
+  // ---------- 初始化 ----------
+  function init(){
+    refreshAll();
+    fillTplForm();
+    $("eDate").value=todayStr();
+    bind();
+    syncFromServer().then(function(){ connectRealtime(); });
+  }
+  init();
+})();
+</script>
+</body>
+</html>
