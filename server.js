@@ -186,7 +186,7 @@ function normalize(raw) {
     round: s(raw.round), lang: s(raw.lang), duration: s(raw.duration),
     interviewer: s(raw.interviewer), questions: s(raw.questions), bg: s(raw.bg),
     tips: s(raw.tips), result: s(raw.result), date: s(raw.date),
-    source: s(raw.source), tags: s(raw.tags),
+    source: s(raw.source), tags: s(raw.tags), editor: s(raw.editor),
     createdAt: raw.createdAt || null, updatedAt: raw.updatedAt || null
   };
 }
