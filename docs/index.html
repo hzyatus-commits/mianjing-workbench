@@ -163,6 +163,7 @@
   function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._timer); t._timer=setTimeout(function(){ t.classList.remove("show"); },1800); }
   function norm(s){ return String(s||"").trim().toLowerCase(); }
   function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function fmtDate(ts){ if(!ts) return ""; var d=new Date(ts), p=function(n){ return (n<10?"0":"")+n; }; return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
 
   // 状态
   $("statusText").textContent = "共 " + data.length + " 条面经 · 已加载";
@@ -230,6 +231,8 @@
       if(e.date) meta.push(esc(e.date));
       if(e.source) meta.push("来源："+esc(e.source));
       if(tags.length) meta.push("标签："+tags.map(esc).join(" · "));
+      if(e.editor) meta.push("录入："+esc(e.editor));
+      if(e.updatedAt) meta.push("更新："+fmtDate(e.updatedAt));
       if(meta.length) rows+='<div class="k">其他</div><div class="v muted">'+meta.join("　·　")+'</div>';
       return '<div class="card"><div class="card top">'+
         '<input type="checkbox" class="inc" data-id="'+esc(e.id)+'" checked>'+
@@ -256,6 +259,7 @@
       if(e.result) L.push("结果："+e.result);
       if(e.date) L.push("日期："+e.date);
       if(e.source) L.push("来源："+e.source);
+      if(e.editor) L.push("录入人："+e.editor);
       if(e.tags) L.push("标签："+e.tags);
       L.push(""); return L.join("\n");
     }).join("\n").trim();
@@ -288,7 +292,7 @@
     if(!list.length){ box.innerHTML='<div class="empty"><span class="big">📭</span>无匹配结果</div>'; return; }
     box.innerHTML=list.map(function(e){
       return '<div class="card"><h3 style="margin:0;font-size:15px">'+esc(e.school)+' · '+esc(e.program)+'</h3>'+
-        '<div class="muted" style="font-size:12.5px">'+esc(e.region)+(e.format?" · "+esc(e.format):"")+(e.lang?" · "+esc(e.lang):"")+(e.date?" · "+esc(e.date):"")+'</div>'+
+        '<div class="muted" style="font-size:12.5px">'+esc(e.region)+(e.format?" · "+esc(e.format):"")+(e.lang?" · "+esc(e.lang):"")+(e.date?" · "+esc(e.date):"")+(e.editor?" · 录入："+esc(e.editor):"")+'</div>'+
         '<div class="muted" style="font-size:12.5px;margin-top:4px">标签：'+esc(e.tags||"")+'</div></div>';
     }).join("");
   }
