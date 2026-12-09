@@ -204,10 +204,11 @@
             <select id="eLang"><option value="">请选择</option><option>中文</option><option>英文</option><option>粤语</option><option>中英混合</option><option>其他</option></select></div>
           <div><label class="f">面试时长</label><input type="text" id="eDuration" placeholder="20分钟"></div>
         </div>
-        <div class="grid cols-2" style="margin-top:12px">
+        <div class="grid cols-3" style="margin-top:12px">
           <div><label class="f">面试官信息</label><input type="text" id="eInterviewer" placeholder="Program Director / 两名教授"></div>
           <div><label class="f">面试结果</label>
             <select id="eResult"><option value="">未知</option><option>录取</option><option>等待</option><option>拒录</option></select></div>
+          <div><label class="f">录入人</label><input type="text" id="eEditor" placeholder="你的名字（记住一次即可）"></div>
         </div>
         <div style="margin-top:12px"><label class="f">面试问题（每行一个问题）</label>
           <textarea id="eQuestions" class="tall" placeholder="为什么选择我们的项目？&#10;谈谈你的职业规划。"></textarea></div>
@@ -298,12 +299,14 @@
   "use strict";
 
   var TEMPLATE_KEY = "mianjing-workbench-template-v1";
+  var EDITOR_KEY = "mianjing-workbench-editor-name";
 
   var data = [];
   var revision = -1;
   var connected = false;
 
   function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function fmtDate(ts){ if(!ts) return ""; var d=new Date(ts), p=function(n){ return (n<10?"0":"")+n; }; return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
   // ---------- 服务器通信 ----------
@@ -432,6 +435,8 @@
       if(e.date) meta.push(esc(e.date));
       if(e.source) meta.push("来源："+esc(e.source));
       if(tags.length) meta.push("标签："+tags.map(esc).join(" · "));
+      if(e.editor) meta.push("录入："+esc(e.editor));
+      if(e.updatedAt) meta.push("更新："+fmtDate(e.updatedAt));
       if(meta.length) rows+='<div class="k">其他</div><div class="v muted">'+meta.join("　·　")+'</div>';
 
       return '<div class="card"><div class="card top">'+
@@ -461,6 +466,7 @@
       if(e.result) L.push("结果："+e.result);
       if(e.date) L.push("日期："+e.date);
       if(e.source) L.push("来源："+e.source);
+      if(e.editor) L.push("录入人："+e.editor);
       if(e.tags) L.push("标签："+e.tags);
       L.push("");
       return L.join("\n");
@@ -505,6 +511,7 @@
     $("entryForm").reset();
     $("eId").value="";
     $("eDate").value=todayStr();
+    $("eEditor").value=localStorage.getItem(EDITOR_KEY) || "";
     $("formTitle").textContent="录入新面经";
   }
   function collectForm(){
@@ -514,7 +521,8 @@
       round:$("eRound").value, lang:$("eLang").value, duration:$("eDuration").value.trim(),
       interviewer:$("eInterviewer").value.trim(), questions:$("eQuestions").value.trim(),
       bg:$("eBg").value.trim(), tips:$("eTips").value.trim(), result:$("eResult").value,
-      date:$("eDate").value, source:$("eSource").value.trim(), tags:$("eTags").value.trim()
+      date:$("eDate").value, source:$("eSource").value.trim(), tags:$("eTags").value.trim(),
+      editor:$("eEditor").value.trim()
     };
   }
   function onFormSubmit(ev){
@@ -528,7 +536,7 @@
       ? api('/api/entries/'+encodeURIComponent(id), {method:'PUT', body:JSON.stringify(e)})
       : api('/api/entries', {method:'POST', body:JSON.stringify(e)});
     p.then(function(res){
-      if(res.ok){ resetForm(); syncFromServer(); toast("已保存，全员实时同步"); }
+      if(res.ok){ var ed=$("eEditor").value.trim(); if(ed) localStorage.setItem(EDITOR_KEY, ed); resetForm(); syncFromServer(); toast("已保存，全员实时同步"); }
       else toast(res.error || "保存失败");
     }).catch(function(){ toast("保存失败：无法连接服务器"); });
   }
@@ -541,6 +549,7 @@
     $("eQuestions").value=e.questions||""; $("eBg").value=e.bg||""; $("eTips").value=e.tips||"";
     $("eResult").value=e.result||""; $("eDate").value=e.date||""; $("eSource").value=e.source||"";
     $("eTags").value=e.tags||"";
+    $("eEditor").value=e.editor || localStorage.getItem(EDITOR_KEY) || "";
     $("formTitle").textContent="编辑面经 · "+e.school+" "+e.program;
     document.querySelector('.tab[data-tab="entry"]').click();
     $("entryForm").scrollIntoView({behavior:"smooth"});
@@ -565,7 +574,7 @@
       return '<div class="card"><div class="row">'+
         '<div style="flex:1"><h3 style="margin:0;font-size:15px">'+esc(e.school)+' · '+esc(e.program)+'</h3>'+
         '<div class="muted" style="font-size:12.5px">'+esc(e.region)+(e.round?" · "+esc(e.round):"")+(e.format?" · "+esc(e.format):"")+
-        (e.date?" · "+esc(e.date):"")+(isSample?' · <span class="badge warn">示例</span>':"")+'</div></div>'+
+        (e.date?" · "+esc(e.date):"")+(e.editor?" · 录入："+esc(e.editor):"")+(isSample?' · <span class="badge warn">示例</span>':"")+'</div></div>'+
         '<button class="btn sm" onclick="window.__edit(\''+e.id+'\')">编辑</button>'+
         '<button class="btn sm danger" onclick="window.__del(\''+e.id+'\')">删除</button>'+
         '</div></div>';
@@ -693,6 +702,7 @@
     refreshAll();
     fillTplForm();
     $("eDate").value=todayStr();
+    $("eEditor").value=localStorage.getItem(EDITOR_KEY) || "";
     bind();
     syncFromServer().then(function(){ connectRealtime(); });
   }
