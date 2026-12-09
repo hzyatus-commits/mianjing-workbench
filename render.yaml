@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mianjing-workbench
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: singapore
+    plan: free
+    healthCheckPath: /
+    disk:
+      name: mianjing-data
+      mountPath: /app/data
+      sizeGB: 1
