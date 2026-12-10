@@ -181,6 +181,7 @@ function normalize(raw) {
   raw = raw || {};
   const s = function (v) { return v == null ? '' : String(v).trim(); };
   return {
+    id: s(raw.id),
     region: s(raw.region), school: s(raw.school), program: s(raw.program),
     degree: s(raw.degree), faculty: s(raw.faculty), format: s(raw.format),
     round: s(raw.round), lang: s(raw.lang), duration: s(raw.duration),
